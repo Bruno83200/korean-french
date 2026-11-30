@@ -244,6 +244,12 @@ kbd {
 .stat.green b { color: var(--green); }
 .stat.gold b { color: var(--gold); }
 .stat.red b { color: var(--red); }
+.stats-note {
+  margin: -12px 0 22px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
 
 .review-banner {
   display: flex;

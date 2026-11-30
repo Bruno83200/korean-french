@@ -111,6 +111,23 @@ Pour une prononciation plus naturelle et identique partout, une évolution possi
 - Le français est présenté avec ses difficultés spécifiques pour un coréenphone : genre et articles, conjugaison, ordre des mots, prononciation (/ʁ/, /y/, /ø/, nasales, liaisons), faux amis, système numérique.
 - Quelques conseils pédagogiques par thème rappellent les points de contraste (par exemple : *frère*/*sœur* ne distinguent pas l'âge ni le sexe, contrairement au coréen ; l'âge se dit avec *avoir*).
 
+## Compteurs et progression
+
+Les compteurs de l'accueil se mettent à jour **à chaque évaluation**, que ce soit :
+
+- dans une carte d'étude : **« 알겠어요 »** (acquis pour l'instant) ou **« 다시 볼게요 »** (à revoir) ;
+- dans un quiz : chaque **réponse correcte** compte comme un « 알겠어요 », chaque **erreur** comme un « 다시 볼게요 ».
+
+Règles appliquées :
+
+- **학습 중** (en cours d'apprentissage) : mot évalué au moins une fois mais pas encore stabilisé.
+- **외운 단어** (acquis) : même mot réussi **3 fois** (cartes ou quiz confondus).
+- **오늘 복습** (à réviser aujourd'hui) : mot dont l'échéance de révision est atteinte, ou mot raté au quiz/carte.
+- **🔥 연속 학습** (série de jours) : augmente chaque jour où au moins une évaluation a lieu.
+- Les **meilleurs scores de quiz** sont conservés séparément (affichés sur la page 퀴즈) et ne remplacent pas la progression par mot.
+
+La répétition espacée utilise les intervalles **1, 2, 4, 7 puis 15 jours**. Une réponse fausse remet le compteur de réussites du mot à zéro et le replace immédiatement dans « 오늘 복습 ».
+
 ## Feuille de route possible
 
 - Leçons de grammaire courtes en coréen (genre, articles, présent, passé composé).

@@ -119,7 +119,7 @@
     if (!good) {
       r.reps = 0;
       r.s = 'learning';
-      r.due = now + 10 * 60 * 1000; // 10분 뒤 다시 복습
+      r.due = now; // 바로 복습 대기
     } else {
       r.reps = Math.min((r.reps || 0) + 1, INTERVALS.length);
       r.due = now + INTERVALS[r.reps - 1] * DAY;
@@ -297,6 +297,7 @@
           <div class="stat gold"><b>${learning}</b><span>학습 중</span></div>
           <div class="stat red"><b>${due}</b><span>오늘 복습</span></div>
         </section>
+        <p class="stats-note">진행 상황은 학습 카드의 평가와 퀴즈 정답·오답으로 갱신됩니다. 같은 단어를 3번 맞히면 '외운 단어'로 분류돼요.</p>
 
         ${due > 0 ? `
         <div class="review-banner">
@@ -732,6 +733,7 @@
     quiz.selected = index;
     quiz.lastCorrect = opt.id === q.word.id;
     if (quiz.lastCorrect) quiz.score += 1;
+    rateWord(q.word.id, quiz.lastCorrect);
     renderQuiz();
   }
 
