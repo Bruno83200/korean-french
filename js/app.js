@@ -181,18 +181,24 @@
   }
 
   function speak(text) {
+    speakSequence([text]);
+  }
+
+  function speakSequence(texts) {
     if (!synth) {
       toast('이 브라우저는 음성 합성을 지원하지 않아요. Chrome, Edge, Safari를 권장해요.');
       return;
     }
     try { synth.cancel(); } catch (err) { /* ignore */ }
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'fr-FR';
-    utter.rate = Number(store.settings.rate) || 0.9;
-    utter.pitch = 1;
-    const voice = currentVoice();
-    if (voice) utter.voice = voice;
-    try { synth.speak(utter); } catch (err) { toast('음성을 재생하지 못했어요.'); }
+    texts.forEach((text) => {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'fr-FR';
+      utter.rate = Number(store.settings.rate) || 0.9;
+      utter.pitch = 1;
+      const voice = currentVoice();
+      if (voice) utter.voice = voice;
+      try { synth.speak(utter); } catch (err) { toast('음성을 재생하지 못했어요.'); }
+    });
   }
 
   function refreshVoiceOptions() {
@@ -384,7 +390,10 @@
             <span class="ipa">${esc(w.ipa)}</span>
           </div>
           <div class="ko">${esc(w.ko)}</div>
-          <div class="ex"><span class="fr">${esc(w.exFr)}</span> — ${esc(w.exKo)}</div>
+          <div class="ex">
+            <span class="ex-text"><span class="fr">${esc(w.exFr)}</span> — ${esc(w.exKo)}</span>
+            <button class="audio-btn xs" type="button" data-action="speak" data-word="${esc(w.id)}" data-part="example" title="예문 듣기" aria-label="${esc(w.exFr)} 예문 듣기">${ICON_SPEAKER}</button>
+          </div>
         </div>
         <div class="row-actions">
           <button class="audio-btn sm" type="button" data-action="speak" data-word="${esc(w.id)}" data-part="word" aria-label="${esc(w.fr)} 발음 듣기">${ICON_SPEAKER}</button>
@@ -505,9 +514,12 @@
             <div class="example">
               <div class="example-line">
                 <span>${esc(w.exFr)}</span>
-                <button class="audio-btn xs" type="button" data-action="speak" data-word="${esc(w.id)}" data-part="example" aria-label="예문 듣기">${ICON_SPEAKER}</button>
               </div>
               <div class="ko-line">${esc(w.exKo)}</div>
+              <div class="example-actions">
+                <button class="mini-audio" type="button" data-action="speak" data-word="${esc(w.id)}" data-part="example">${ICON_SPEAKER} 예문 듣기</button>
+                <button class="mini-audio" type="button" data-action="speak-context" data-word="${esc(w.id)}">${ICON_SPEAKER} 단어 + 예문 듣기</button>
+              </div>
             </div>
           </div>
           <div class="rate-row">
@@ -887,6 +899,11 @@
       case 'speak': {
         const w = WORD_MAP.get(actionEl.getAttribute('data-word'));
         if (w) speak(actionEl.getAttribute('data-part') === 'example' ? w.exFr : headword(w));
+        break;
+      }
+      case 'speak-context': {
+        const w = WORD_MAP.get(actionEl.getAttribute('data-word'));
+        if (w) speakSequence([headword(w), w.exFr]);
         break;
       }
       case 'answer':

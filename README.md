@@ -10,7 +10,7 @@ Pensée pour être hébergée gratuitement sur **GitHub Pages**, sans backend ni
 - Pour chaque mot : article et genre (남성 / 여성 / 복수), traduction coréenne, **transcription IPA**, **exemple français** avec traduction coréenne.
 - **Cartes de révision** avec révélation du sens, puis auto-évaluation (« 다시 볼게요 » / « 알겠어요 »).
 - **Répétition espacée** légère (intervalles de 1, 2, 4, 7 puis 15 jours) et file « 복습 » quotidienne.
-- **Prononciation** gratuite via l'API Web Speech du navigateur (`fr-FR`), avec choix de la voix et de la vitesse.
+- **Prononciation** gratuite via l'API Web Speech du navigateur (`fr-FR`), avec choix de la voix et de la vitesse. Chaque mot et chaque exemple peuvent être écoutés séparément, ou ensemble (« 단어 + 예문 듣기 ») pour entendre le mot en contexte.
 - **Quiz** de 10 questions par thème ou en mode aléatoire : lecture → sens, écoute → sens, sens → français. Meilleur score enregistré.
 - **Recherche** dans le dictionnaire (français ou coréen), y compris dans les exemples.
 - Suivi de progression, série de jours consécutifs (🔥), le tout sauvegardé dans le `localStorage` du navigateur.
